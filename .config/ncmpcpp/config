@@ -1,0 +1,72 @@
+## ncmpcpp 配置
+## 注释须独占一行
+
+## 连接 mpd
+mpd_host = "localhost"
+mpd_port = "6600"
+
+## 本地曲库路径
+mpd_music_dir = "/data/02_Library/Music/"
+
+## 可视化
+## 下面这个 name 必须与 mpd.conf 中 audio_output 的 name 完全一致
+visualizer_type = "spectrum"
+visualizer_data_source = /tmp/mpd.fifo
+visualizer_output_name = "Visualizer FIFO"
+visualizer_in_stereo = yes
+
+## 频谱配色：绿 青 黄 紫 红 橙（GruvBox）
+visualizer_color = 142, 108, 214, 175, 167, 208
+
+## 媒体库左栏按流派分组
+## media_library_primary_tag = genre
+## 媒体库左栏按艺人分组
+media_library_primary_tag = artist
+
+## 双栏布局
+## 右栏内容可选 visualizer / lyrics / clock
+user_interface = alternative
+startup_slave_screen = visualizer
+
+## 左栏占宽百分比，其余留给右栏
+locked_screen_width_part = 40
+
+## 顶栏显示比特率与剩余时间
+display_bitrate = yes
+display_remaining_time = yes
+
+## 光标始终居中
+centered_cursor = yes
+autocenter_mode = yes
+
+## 配色开关
+colors_enabled = yes
+
+## 以下逐项配色，色号为 GruvBox 256 色
+## 未聚焦窗格边框
+window_border_color = 245
+## 聚焦窗格边框（绿）
+active_window_border = 142
+## 双栏分隔线（太暗可改 245）
+alternative_ui_separator_color = 239
+## 顶栏前景色（青）
+header_window_color = 108
+## 顶栏时间（已播/总时长）着色
+statusbar_time_color = 214:b
+## "[playing]" 字样（黄）
+state_line_color = 214
+## repeat/random 等标记（加粗黄）
+state_flags_color = 214:b
+## 进度条底槽 / 已播部分
+progressbar_color = 237:b
+progressbar_elapsed_color = 142:b
+## 列表正文
+main_window_color = 223
+## 次级信息
+color1 = 223
+color2 = 142
+## 空标签占位符
+empty_tag_color = 245
+## 音量数字
+volume_color = 223
+
