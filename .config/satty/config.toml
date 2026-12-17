@@ -1,0 +1,7 @@
+[general]
+output-filename = "~/Pictures/screenshot/Screenshot_%Y-%m-%d_%H-%M-%S.png"
+# early-exit 关掉，避免退出太快导致 wl-copy 还没持有剪贴板
+# early-exit = ["all"]
+early-exit = ["save"]
+save-after-copy = true
+

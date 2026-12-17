@@ -1,0 +1,50 @@
+# yazi 用户配置：只写要覆盖的项，其余走内置默认值。
+# 字段说明：https://yazi-rs.github.io/docs/configuration/yazi
+
+#:schema https://yazi-rs.github.io/schemas/yazi.json
+
+[mgr]
+# 三栏宽度比例，设 0 可隐藏该栏
+ratio = [ 1, 4, 3 ]
+
+# 默认显示隐藏文件，按 . 可临时切换
+show_hidden = true
+
+# 自然排序，让 1.md < 2.md < 10.md
+sort_by = "natural"
+
+# 列表右侧显示文件大小，按 m 加 s/p/b/m/o/n 可临时切换
+linemode = "size"
+
+[preview]
+# 代码预览折行
+wrap = "yes"
+
+# 图片预览质量，范围 50-90
+image_quality = 90
+
+# 图片预览高度上限，改完需执行 ya cache clear
+max_height = 1500
+
+# 预览栏实际只有约 476 px 宽，600 已超出，放大无收益
+max_width = 600
+
+[tasks]
+# 并发文件操作数
+file_workers = 5
+
+[opener]
+# 自定义打开器，%s 传全部选中文件，orphan 让进程脱离 yazi
+imv-view = [
+	{ run = "imv %s", desc = "imv", for = "linux", orphan = true },
+]
+mpv-play = [
+	{ run = "mpv %s", desc = "mpv", for = "linux", orphan = true },
+]
+
+[open]
+# 插到内置规则之前优先命中；未列出的类型（如 PDF）仍走内置规则
+prepend_rules = [
+	{ mime = "image/*",         use = [ "imv-view", "reveal" ] },
+	{ mime = "{audio,video}/*", use = [ "mpv-play", "reveal" ] },
+]
