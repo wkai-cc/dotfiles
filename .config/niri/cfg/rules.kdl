@@ -1,5 +1,5 @@
     window-rule {
-        geometry-corner-radius 6 // Set every window radius to 6
+        geometry-corner-radius 8 // Set every window radius to 8
         clip-to-geometry true
     }
 
@@ -56,3 +56,11 @@
         match app-id="com.gabm.satty"
         open-floating true
     }
+
+    window-rule {
+        match app-id="org.gnome.Nautilus"
+        open-floating true
+        default-column-width { fixed 1900; }
+        default-window-height { fixed 1200; }
+    }
+
